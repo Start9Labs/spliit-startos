@@ -16,7 +16,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'postgres' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'db',
+      volume: sdk.volumes.db,
       subpath: null,
       mountpoint: '/var/lib/postgresql',
       readonly: false,
@@ -48,16 +48,19 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Database'),
-        fn: async () => {
-          const { exitCode } = await postgresSub.exec([
-            'pg_isready',
-            '-U',
-            postgresUser,
-            '-d',
-            postgresDb,
-            '-h',
-            '127.0.0.1',
-          ])
+        fn: async (signal) => {
+          const { exitCode } = await postgresSub.exec(
+            [
+              'pg_isready',
+              '-U',
+              postgresUser,
+              '-d',
+              postgresDb,
+              '-h',
+              '127.0.0.1',
+            ],
+            { abort: signal },
+          )
 
           if (exitCode !== 0) {
             return {
