@@ -35,7 +35,7 @@
 
 ## Image and Container Runtime
 
-Two upstream images. The root `Dockerfile` replaces Spliit's `node` binary with `node:26.12.1-alpine3.24`'s, a temporary layer that comes out once upstream ships an image on Node 26.12.1 or later; Postgres is unmodified.
+The root [`Dockerfile`](Dockerfile) replaces Spliit's `node` binary with one from a pinned official Alpine Node.js image. The layer is temporary; see [when to remove it](UPDATING.md#applying-the-bump). Postgres is unmodified.
 
 | Property      | Value                                   |
 | ------------- | --------------------------------------- |
