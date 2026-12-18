@@ -1,6 +1,6 @@
 # Updating the upstream version
 
-This package pulls two prebuilt images: Spliit itself from GHCR and Postgres from Docker Hub. Both pins live in `startos/manifest/index.ts`.
+The Spliit and Postgres pins live in `startos/manifest/index.ts`. The Node.js overlay pin lives in the root `Dockerfile`.
 
 ## Determining the upstream version
 
@@ -25,7 +25,9 @@ We track the `16-alpine` line; only bump within the same major (Postgres major u
 
 ## Applying the bump
 
-**Spliit:** in `startos/manifest/index.ts`, set the `IMAGE` build arg of `images.main` to `ghcr.io/spliit-app/spliit:<new version>`. While the root `Dockerfile` exists, keep it unless the new image's `NODE_VERSION` is 26.15.1 or later; if it is, delete it and put `source: { dockerTag: '<new image>' }` back.
+**Spliit:** in `startos/manifest/index.ts`, set the `IMAGE` build arg of `images.main` to `ghcr.io/spliit-app/spliit:<new version>`. Remove the root `Dockerfile` and restore `source: { dockerTag: '<new image>' }` only when `node --version` in the new upstream image reports a stable release at least as new as `NODE_OVERLAY_VERSION`.
+
+**Node.js overlay:** update `NODE_OVERLAY_VERSION` and the [official Node image's](https://hub.docker.com/_/node) manifest-list digest together in `Dockerfile`. Match the upstream image's Alpine release and confirm the digest includes `linux/amd64` and `linux/arm64`.
 
 **Postgres:** in `startos/manifest/index.ts`, set `images.postgres.source.dockerTag` to `postgres:<new tag>` (stay on the `16-alpine` line unless intentionally doing a major upgrade).
 
