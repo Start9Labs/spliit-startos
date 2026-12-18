@@ -35,7 +35,7 @@
 
 ## Image and Container Runtime
 
-Two upstream images. The root `Dockerfile` replaces Spliit's `node` binary with `node:26.12.1-alpine3.24`'s, a temporary layer that comes out once upstream ships an image on Node 26.12.1 or later; Postgres is unmodified.
+Two upstream images. The root `Dockerfile` replaces Spliit's `node` binary with `node:26.15.1-alpine3.24`'s, a temporary layer that comes out once upstream ships an image on Node 26.15.1 or later; Postgres is unmodified.
 
 | Property      | Value                                   |
 | ------------- | --------------------------------------- |

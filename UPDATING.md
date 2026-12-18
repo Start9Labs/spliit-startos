@@ -25,7 +25,7 @@ We track the `16-alpine` line; only bump within the same major (Postgres major u
 
 ## Applying the bump
 
-**Spliit:** in `startos/manifest/index.ts`, set the `IMAGE` build arg of `images.main` to `ghcr.io/spliit-app/spliit:<new version>`. While the root `Dockerfile` exists, keep it unless the new image's `NODE_VERSION` is 26.12.1 or later; if it is, delete it and put `source: { dockerTag: '<new image>' }` back.
+**Spliit:** in `startos/manifest/index.ts`, set the `IMAGE` build arg of `images.main` to `ghcr.io/spliit-app/spliit:<new version>`. While the root `Dockerfile` exists, keep it unless the new image's `NODE_VERSION` is 26.15.1 or later; if it is, delete it and put `source: { dockerTag: '<new image>' }` back.
 
 **Postgres:** in `startos/manifest/index.ts`, set `images.postgres.source.dockerTag` to `postgres:<new tag>` (stay on the `16-alpine` line unless intentionally doing a major upgrade).
 
